@@ -157,20 +157,6 @@ serve(async (req) => {
     console.log("User created:", newUser.user?.id);
 
     if (newUser.user) {
-      // Create profile for the new user
-      const { error: profileError } = await supabaseAdmin
-        .from("profiles")
-        .insert({
-          id: newUser.user.id,
-          full_name: fullName?.trim() || "Admin",
-        });
-
-      if (profileError) {
-        console.error("Error creating profile:", profileError);
-      } else {
-        console.log("Profile created for user:", newUser.user.id);
-      }
-
       // Create admin role
       const { error: roleError } = await supabaseAdmin
         .from("user_roles")
